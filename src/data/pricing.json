@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {"id":"starter","name":"Starter","description":"For individuals and small projects","monthlyPrice":12,"yearlyPrice":120,"features":["3 projects","5 GB storage","Email support"],"recommended":false},
+    {"id":"professional","name":"Professional","description":"For growing teams","monthlyPrice":29,"yearlyPrice":290,"features":["Unlimited projects","50 GB storage","Team collaboration","Priority email support"],"recommended":true},
+    {"id":"business","name":"Business","description":"For larger organizations","monthlyPrice":59,"yearlyPrice":590,"features":["Unlimited projects","250 GB storage","Advanced permissions","Priority support","Audit logs"],"recommended":false}
+  ],
+  "addons": [
+    {"id":"team-members","name":"Additional Team Members","description":"Add up to 5 additional members","monthlyPrice":8,"yearlyPrice":80},
+    {"id":"analytics","name":"Advanced Analytics","description":"Advanced usage and performance reports","monthlyPrice":12,"yearlyPrice":120},
+    {"id":"priority-support","name":"Priority Support","description":"Faster response from the support team","monthlyPrice":15,"yearlyPrice":150},
+    {"id":"extra-storage","name":"Extra Storage","description":"Add 100 GB of shared workspace storage","monthlyPrice":10,"yearlyPrice":100},
+    {"id":"sso","name":"Single Sign-On","description":"SAML and OAuth SSO for company accounts","monthlyPrice":18,"yearlyPrice":180},
+    {"id":"security-review","name":"Security Review Pack","description":"Quarterly permissions and access review exports","monthlyPrice":22,"yearlyPrice":220},
+    {"id":"custom-branding","name":"Custom Branding","description":"Add branded login, emails, and workspace theme","monthlyPrice":14,"yearlyPrice":140},
+    {"id":"automation-runs","name":"Automation Runs","description":"Includes 10,000 additional workflow runs per month","monthlyPrice":16,"yearlyPrice":160},
+    {"id":"sandbox-workspace","name":"Sandbox Workspace","description":"Separate environment for testing configuration changes","monthlyPrice":25,"yearlyPrice":250},
+    {"id":"dedicated-manager","name":"Dedicated Success Manager","description":"Monthly success review and rollout planning","monthlyPrice":45,"yearlyPrice":450}
+
+  ]
+}
