@@ -123,13 +123,14 @@ docs: improve setup instructions
 ## Useful Links
 
 - [GitHub repository](https://github.com/Mennaahmed04/pricing_plan_builder)
+- [Live Demo](https://pricing-plan-builder.vercel.app/)
+- [Figma design](https://www.figma.com/design/h7F2UAhs142HblMojelv7y/Pricing-Plan-Builder-UI)
 - [Vite documentation](https://vite.dev/)
 - [React documentation](https://react.dev/)
 - [TypeScript documentation](https://www.typescriptlang.org/docs/)
 - [Tailwind CSS documentation](https://tailwindcss.com/docs)
 - [jsPDF documentation](https://raw.githack.com/parallax/jsPDF/master/docs/)
 
-A public preview, design file, and API documentation are not configured in this repository yet.
 
 ## Tech Stack
 
