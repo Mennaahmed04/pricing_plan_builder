@@ -1,5 +1,5 @@
 import type { AddOn, BillingPeriod, Plan } from "../types/pricing";
-import { calculateTotal } from "../utils/calculate-total";
+import { calculateAnnualSavings, calculateTotal } from "../utils/calculate-total";
 
 type OrderSummaryProps = {
   billingPeriod: BillingPeriod
@@ -21,10 +21,14 @@ export default function OrderSummary({
     (subtotal, addOn) => subtotal + addOn[priceKey],
     0,
   )
+  const annualSavings =
+    billingPeriod === 'yearly'
+      ? calculateAnnualSavings(selectedPlan, selectedAddOns)
+      : 0
   const total = calculateTotal(selectedPlan, selectedAddOns, billingPeriod)
 
   return (
-    <section className="h-fit min-w-110 rounded-lg border border-[#E2E8F0] bg-white p-4 xl:w-[320px] xl:shrink-0 xl:self-start">
+    <section className="h-fit w-full min-w-0 rounded-lg border border-[#E2E8F0] bg-white p-4 xl:w-[320px] xl:shrink-0 xl:self-start">
       <h2 className="border-b border-[#E2E8F0] pb-3 font-bold text-[#0F172A]">
         Order Summary
       </h2>
@@ -92,6 +96,19 @@ export default function OrderSummary({
               ${addOnsTotal.toFixed(0)}{priceSuffix}
             </span>
           </div>
+          {annualSavings > 0 && (
+            <div className="flex justify-between gap-3 text-emerald-700">
+              <span>
+                Annual savings
+                <span className="block text-xs text-[#64748B]">
+                  vs monthly billing; included in yearly prices
+                </span>
+              </span>
+              <span className="whitespace-nowrap font-semibold">
+                ${annualSavings.toFixed(0)}/yr
+              </span>
+            </div>
+          )}
           <div className="flex justify-between gap-3 border-t border-[#E2E8F0] pt-3 font-bold text-[#0F172A]">
             <span>Final total:</span>
             <span className="whitespace-nowrap text-lg text-[#2563EB]">

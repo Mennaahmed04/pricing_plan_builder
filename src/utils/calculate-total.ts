@@ -12,3 +12,19 @@ export function calculateTotal(
     plan?.[priceKey] ?? 0,
   )
 }
+
+export function calculateAnnualSavings(
+  plan: Plan | undefined,
+  addOns: AddOn[],
+): number {
+  const planSavings = plan
+    ? plan.monthlyPrice * 12 - plan.yearlyPrice
+    : 0
+  const addOnSavings = addOns.reduce(
+    (savings, addOn) =>
+      savings + addOn.monthlyPrice * 12 - addOn.yearlyPrice,
+    0,
+  )
+
+  return Math.max(0, planSavings + addOnSavings)
+}

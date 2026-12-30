@@ -18,17 +18,14 @@ export default function PlanCard({
 }: PlanCardProps) {
   const price = billingPeriod === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice
   const priceSuffix = billingPeriod === 'monthly' ? '/mo' : '/yr'
-  const billingNote = billingPeriod === 'monthly'
-    ? `Billed yearly ($${plan.yearlyPrice}/yr)`
-    : `Billed monthly ($${plan.monthlyPrice}/mo)`
+  const billingNote = billingPeriod === 'monthly' ? 'Billed monthly' : 'Billed yearly'
   const tabletLayoutClass = isTabletWide
     ? 'md:col-span-2 md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(180px,1fr)] md:grid-rows-[auto_auto] md:items-center md:gap-x-5 lg:col-span-1 lg:flex lg:flex-col'
     : ''
 
   return (
-    <div
-      onClick={() => onSelect(plan.id)}
-      className={`relative flex h-full w-full min-w-70 cursor-pointer flex-col border-2 rounded-lg p-4 ${tabletLayoutClass} ${
+    <article
+      className={`relative flex h-full w-full min-w-0 flex-col border-2 rounded-lg p-4 ${tabletLayoutClass} ${
       isSelected ? 'border-[#2563EB] bg-[#EFF6FF]' : 'border-[#E2E8F0] bg-white'
     }`}
     >
@@ -61,6 +58,7 @@ export default function PlanCard({
       <button
         type="button"
         aria-pressed={isSelected}
+        onClick={() => onSelect(plan.id)}
         className={`mt-auto flex items-center justify-center gap-2 w-full rounded-md border py-2 font-semibold ${isTabletWide ? 'md:col-start-2 md:row-start-2 lg:col-auto lg:row-auto' : ''} ${
           isSelected
             ? 'border-[#2563EB] bg-[#2563EB] text-white'
@@ -77,6 +75,6 @@ export default function PlanCard({
         )}
         {isSelected ? 'Selected Plan' : `Select ${plan.name}`}
       </button>
-    </div >
+    </article>
   )
 }

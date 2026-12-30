@@ -114,8 +114,8 @@ function App() {
       <Route
         path="/"
         element={
-          <div className="flex flex-col bg-[#F8FAFC] p-12">
-            <Header />
+          <div className="flex flex-col bg-[#F8FAFC] p-4 sm:p-6 lg:p-12">
+            <Header billingPeriod={billingPeriod} />
             <BillingToggle
               billingPeriod={billingPeriod}
               onBillingPeriodChange={(period) =>

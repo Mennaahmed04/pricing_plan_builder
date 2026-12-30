@@ -1,15 +1,26 @@
 import { jsPDF } from 'jspdf'
 import type { AddOn, BillingPeriod, Plan } from '../types/pricing'
+import { calculateAnnualSavings, calculateTotal } from './calculate-total'
 
 export function downloadInvoice(
   plan: Plan,
   addOns: AddOn[],
   billingPeriod: BillingPeriod,
 ): void {
-  const priceKey = billingPeriod === 'monthly' ? 'monthlyPrice' : 'yearlyPrice'
-  const priceSuffix = billingPeriod === 'monthly' ? '/mo' : '/yr'
-  const addOnsTotal = addOns.reduce((total, addOn) => total + addOn[priceKey], 0)
-  const total = plan[priceKey] + addOnsTotal
+  const priceKey =
+    billingPeriod === 'monthly' ? 'monthlyPrice' : 'yearlyPrice'
+
+  const priceSuffix =
+    billingPeriod === 'monthly' ? '/mo' : '/yr'
+
+  const addOnsTotal = addOns.reduce(
+    (total, addOn) => total + addOn[priceKey],
+    0,
+  )
+
+  const total = calculateTotal(plan, addOns, billingPeriod)
+  const annualSavings =
+    billingPeriod === 'yearly' ? calculateAnnualSavings(plan, addOns) : 0
   const invoiceDate = new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
     month: 'long',
@@ -69,6 +80,13 @@ export function downloadInvoice(
   document.text('Add-ons', margin, y)
   document.text(`$${addOnsTotal.toFixed(2)}`, rightEdge, y, { align: 'right' })
   y += 12
+  if (annualSavings > 0) {
+    document.setTextColor(4, 120, 87)
+    document.text('Annual savings vs monthly billing (already applied)', margin, y)
+    document.text(`$${annualSavings.toFixed(2)}`, rightEdge, y, { align: 'right' })
+    document.setTextColor(51, 65, 85)
+    y += 12
+  }
   document.line(margin, y, rightEdge, y)
   y += 26
   document.setFont('helvetica', 'bold')

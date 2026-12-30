@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import type { AddOn, BillingPeriod, Plan } from "../types/pricing";
-import { calculateTotal } from "../utils/calculate-total";
+import { calculateAnnualSavings, calculateTotal } from "../utils/calculate-total";
 import checkIcon from "../assets/check.svg";
 
 type ConfirmationProps = {
@@ -22,6 +22,8 @@ export default function Confirmation({
   const priceSuffix = billingPeriod === 'monthly' ? '/mo' : '/yr'
   const basePrice = plan[priceKey]
   const addOnsTotal = addOns.reduce((subtotal, addOn) => subtotal + addOn[priceKey], 0)
+  const annualSavings =
+    billingPeriod === 'yearly' ? calculateAnnualSavings(plan, addOns) : 0
   const total = calculateTotal(plan, addOns, billingPeriod)
 
   async function handleDownloadInvoice() {
@@ -49,18 +51,17 @@ export default function Confirmation({
           <img src={checkIcon} alt="" aria-hidden="true" className="h-6 w-6" />
         </div>
         <h1 className="mt-3 text-2xl font-semibold text-[#0B1C30]">
-          Subscription Confirmed
+          Your Plan Selection
         </h1>
         <p className="mt-2 max-w-md text-sm leading-5 text-[#64748B]">
-          Thank you for subscribing to Rafiq Saas. Your plan is now active and a receipt has been sent to your email
+          Review your selected plan and add-ons. This pricing preview does not activate a subscription or process a payment.
         </p>
         <p className="mt-3 rounded-full border border-[#C3C6D7] bg-[#EFF4FF] px-3 py-1 text-xs text-[#0B1C30]">
-          <span className="mr-1 text-[#006C4A]">●</span>
-          Order <span className='font-semibold'>{plan.id.toUpperCase()}</span> 
-           <span className="mx-2 text-[#0B1C30]">•</span>
+          Plan <span className='font-semibold'>{plan.name}</span>
+          <span className="mx-2 text-[#0B1C30]">•</span>
           {billingPeriod === 'yearly' ? 'Yearly' : 'Monthly'} billing
           <span className="mx-2 text-[#0B1C30]">•</span>
-          Active immediately
+          Pricing preview
         </p>
       </header>
 
@@ -69,6 +70,7 @@ export default function Confirmation({
         <div className="flex items-center justify-between gap-3 rounded-md border border-[#C7D9FF] bg-[#EFF6FF] px-3 py-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-[#0F172A]">{plan.name} Plan</p>
+            <p className="mt-1 text-sm leading-5 text-[#475569]">{plan.description}</p>
             <p className="text-xs text-[#64748B]">
               {billingPeriod === 'yearly' ? 'Yearly' : 'Monthly'} Billing
             </p>
@@ -113,6 +115,19 @@ export default function Confirmation({
             <span>Add-ons</span>
             <span className="whitespace-nowrap text-[#334155]">${addOnsTotal.toFixed(0)}{priceSuffix}</span>
           </div>
+          {annualSavings > 0 && (
+            <div className="flex justify-between gap-3 text-emerald-700">
+              <span>
+                Annual savings
+                <span className="block text-xs text-[#64748B]">
+                  vs monthly billing; included in yearly prices
+                </span>
+              </span>
+              <span className="whitespace-nowrap font-semibold">
+                ${annualSavings.toFixed(0)}/yr
+              </span>
+            </div>
+          )}
           <div className="flex justify-between gap-3 border-t border-[#E2E8F0] pt-3 font-bold text-[#0F172A]">
             <span>Final total</span>
             <span className="whitespace-nowrap text-lg">
